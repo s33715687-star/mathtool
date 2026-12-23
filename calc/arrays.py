@@ -38,3 +38,26 @@ def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
     for _ in range(count):
         values.append(random.randint(low, high))
     return values
+
+
+def is_ascending(values):
+    """True, если каждый элемент не больше следующего."""
+    for i in range(len(values) - 1):
+        if values[i] > values[i + 1]:
+            return False
+    return True
+
+
+def binary_search(values, target):
+    """Индекс target в упорядоченном по возрастанию списке или None."""
+    left = 0
+    right = len(values) - 1
+    while left <= right:
+        middle = (left + right) // 2
+        if values[middle] == target:
+            return middle
+        if values[middle] < target:
+            left = middle + 1
+        else:
+            right = middle - 1
+    return None

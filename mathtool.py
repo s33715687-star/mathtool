@@ -162,8 +162,18 @@ def handle_sort(args):
 
 
 def handle_search(args):
-    """Команда search."""
-    raise ValueError("команда пока не реализована")
+    """Команда search: двоичный поиск значения."""
+    if abs(args.value) > arrays.MAX_SEARCH:
+        raise ValueError(f"искомое значение вне диапазона -{arrays.MAX_SEARCH}..{arrays.MAX_SEARCH}")
+    values = read_array(args.input)
+    if not arrays.is_ascending(values):
+        raise ValueError("массив не упорядочен по возрастанию")
+    index = arrays.binary_search(values, args.value)
+    if index is None:
+        print(f"Значение {args.value} не найдено.")
+        return 1
+    print(f"Значение {args.value} имеет элемент с индексом {index + 1}.")
+    return 0
 
 
 HANDLERS = {
