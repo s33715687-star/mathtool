@@ -1,7 +1,7 @@
 """Точка входа mathtool: выбор команды и весь ввод-вывод."""
 import sys
 
-from calc import equation, series, stats
+from calc import equation, integration, series, stats
 from cli import build_parser
 
 
@@ -78,10 +78,21 @@ def handle_series(args):
     return 0
 
 
+def handle_integrate(args):
+    """Команда integrate: проверить параметры, вывести формулу и интеграл."""
+    integration.check_parameters(args.func, args.start, args.end, args.steps)
+    function, formula = integration.FUNCTIONS[args.func][:2]
+    result = integration.integral(function, args.start, args.end, args.steps)
+    print(formula)
+    print(f"Значение интеграла: {result:.4f}")
+    return 0
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
     "series": handle_series,
+    "integrate": handle_integrate,
 }
 
 
@@ -92,12 +103,8 @@ def main(argv):
     if args.command is None:
         parser.print_help()
         return 0
-    handler = HANDLERS.get(args.command)
-    if handler is None:
-        print("ОШИБКА: команда пока не реализована", file=sys.stderr)
-        return 1
     try:
-        return handler(args)
+        return HANDLERS[args.command](args)
     except UnicodeDecodeError:
         print("ОШИБКА: данные должны быть в кодировке UTF-8", file=sys.stderr)
     except ValueError as error:

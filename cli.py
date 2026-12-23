@@ -1,6 +1,7 @@
 """Разбор параметров командной строки."""
 import argparse
 
+from calc.integration import FUNCTIONS
 from calc.series import FORMULAS
 
 
@@ -31,7 +32,7 @@ def build_parser():
     stop.add_argument("--eps", type=float, help="точность, больше 0 и не более 0.0001")
 
     integrate = add_command("integrate", "интеграл методом левых прямоугольников")
-    integrate.add_argument("--func", required=True, help="имя функции")
+    integrate.add_argument("--func", required=True, choices=sorted(FUNCTIONS), help="имя функции")
     integrate.add_argument("--from", dest="start", type=float, required=True, help="нижний предел")
     integrate.add_argument("--to", dest="end", type=float, required=True, help="верхний предел")
     integrate.add_argument("--steps", type=int, required=True, help="число шагов, 1..100000")
