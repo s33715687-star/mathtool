@@ -130,6 +130,29 @@ def _merge_parts(values, left, middle, right, descending):
     values[left:right + 1] = result
 
 
+def heap(values, descending=False):
+    """Пирамидальная сортировка."""
+    n = len(values)
+    for i in range(n // 2 - 1, -1, -1):
+        _sift_down(values, i, n, descending)
+    for end in range(n - 1, 0, -1):
+        values[0], values[end] = values[end], values[0]
+        _sift_down(values, 0, end, descending)
+
+
+def _sift_down(values, i, size, descending):
+    """Просеять элемент i вниз по куче из size элементов."""
+    while True:
+        chosen = i
+        for child in (2 * i + 1, 2 * i + 2):
+            if child < size and before(values[chosen], values[child], descending):
+                chosen = child
+        if chosen == i:
+            return
+        values[i], values[chosen] = values[chosen], values[i]
+        i = chosen
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
@@ -137,4 +160,5 @@ METHODS = {
     "counting": counting,
     "quick": quick,
     "merge": merge,
+    "heap": heap,
 }
