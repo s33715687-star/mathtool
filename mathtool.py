@@ -1,5 +1,6 @@
 """Точка входа mathtool: выбор команды и весь ввод-вывод."""
 import sys
+import time
 
 from calc import arrays, equation, integration, series, sorting, stats
 from cli import build_parser
@@ -131,6 +132,15 @@ def write_array(values, path):
     print(f"Записано элементов: {len(values)} в файл {path}")
 
 
+def measure(title, operation, parameters):
+    """Выполнить операцию, вывести время в stderr и вернуть результат."""
+    start = time.perf_counter()
+    result = operation(*parameters)
+    elapsed = time.perf_counter() - start
+    print(f"Время операции {title}: {elapsed:.6f} с", file=sys.stderr)
+    return result
+
+
 def handle_fill(args):
     """Команда fill: проверить параметры, создать и вывести массив."""
     arrays.check_count(args.count)
@@ -141,8 +151,14 @@ def handle_fill(args):
 
 
 def handle_sort(args):
-    """Команда sort."""
-    raise ValueError("команда пока не реализована")
+    """Команда sort: прочитать, отсортировать и вывести массив."""
+    values = read_array(args.input)
+    method = sorting.METHODS[args.method]
+    descending = args.order == "desc"
+    measure(f"sort ({args.method})", method, [values, descending])
+    write_array(values, args.output)
+    print("Массив отсортирован.")
+    return 0
 
 
 def handle_search(args):
