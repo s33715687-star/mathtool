@@ -1,7 +1,7 @@
 """Точка входа mathtool: выбор команды и весь ввод-вывод."""
 import sys
 
-from calc import equation, stats
+from calc import equation, series, stats
 from cli import build_parser
 
 
@@ -62,9 +62,26 @@ def handle_stats(args):
     return 0
 
 
+def handle_series(args):
+    """Команда series: проверить параметры, вывести формулу и сумму ряда."""
+    term, formula = series.FORMULAS[args.func]
+    if args.terms is not None:
+        series.check_terms(args.terms)
+        count = args.terms
+        result = series.sum_by_terms(term, count)
+    else:
+        series.check_eps(args.eps)
+        result, count = series.sum_by_eps(term, args.eps)
+    print(formula)
+    print(f"Слагаемых: {count}")
+    print(f"Сумма ряда: {result:.{series.DIGITS}f}")
+    return 0
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
+    "series": handle_series,
 }
 
 

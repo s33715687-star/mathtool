@@ -1,6 +1,8 @@
 """Разбор параметров командной строки."""
 import argparse
 
+from calc.series import FORMULAS
+
 
 def build_parser():
     """Создать и вернуть разборщик параметров."""
@@ -23,7 +25,7 @@ def build_parser():
     stats.add_argument("--input", help="файл с числами (без него — стандартный ввод)")
 
     series = add_command("series", "сумма знакочередующегося ряда")
-    series.add_argument("--func", required=True, help="имя ряда")
+    series.add_argument("--func", required=True, choices=sorted(FORMULAS), help="имя ряда")
     stop = series.add_mutually_exclusive_group(required=True)
     stop.add_argument("--terms", type=int, help="количество слагаемых, 1..10000")
     stop.add_argument("--eps", type=float, help="точность, больше 0 и не более 0.0001")
