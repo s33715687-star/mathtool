@@ -9,6 +9,11 @@ def out_of_order(a, b, descending):
     return a > b
 
 
+def before(a, b, descending):
+    """True, если a должно стоять строго раньше b."""
+    return out_of_order(b, a, descending)
+
+
 def bubble(values, descending=False):
     """Сортировка пузырьком."""
     n = len(values)
@@ -60,9 +65,42 @@ def counting(values, descending=False):
             k += 1
 
 
+def quick(values, descending=False):
+    """Быстрая сортировка Хоара."""
+    _quick_range(values, 0, len(values) - 1, descending)
+
+
+def _quick_range(values, left, right, descending):
+    """Упорядочить часть values[left..right].
+
+    Рекурсия идёт только в меньшую часть, большая обрабатывается в цикле,
+    поэтому глубина стека не превышает O(log n).
+    """
+    while left < right:
+        pivot = values[(left + right) // 2]
+        i = left
+        j = right
+        while i <= j:
+            while before(values[i], pivot, descending):
+                i += 1
+            while before(pivot, values[j], descending):
+                j -= 1
+            if i <= j:
+                values[i], values[j] = values[j], values[i]
+                i += 1
+                j -= 1
+        if j - left < right - i:
+            _quick_range(values, left, j, descending)
+            left = i
+        else:
+            _quick_range(values, i, right, descending)
+            right = j
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
     "counting": counting,
+    "quick": quick,
 }
