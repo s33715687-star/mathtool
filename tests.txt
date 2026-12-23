@@ -1679,3 +1679,122 @@ quick, merge, heap имеют сложность O(n log n) (quick — в сре
 случае O(n^2)): ожидаемый рост при n в 10 раз — примерно в 13 раз.
 quick здесь быстрее merge: ему не нужен временный список. heap медленнее их:
 просеивание делает больше сравнений и обращается к далёким друг от друга элементам.
+
+=== Лабораторная работа 5 ===
+Модульные тесты: python -m unittest discover -s tests -v
+
+Команда: python mathtool.py select -k 4 -i selection.txt --seed 1
+stdin: <пусто>
+stdout:
+Значение порядковой статистики: 35
+stderr: <пусто>
+Код возврата: 0
+
+Команда: python mathtool.py select -k 2
+stdin: 
+5 2 2 9
+stdout:
+Значение порядковой статистики: 2
+stderr:
+Введите числа, пустая строка — конец ввода:
+Код возврата: 0
+
+Команда: python mathtool.py select -k 0 -i selection.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: номер статистики должен быть целым числом от 1 до 9
+Код возврата: 1
+
+Команда: python mathtool.py select -k 10 -i selection.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: номер статистики должен быть целым числом от 1 до 9
+Код возврата: 1
+
+Команда: python mathtool.py select -k abc -i selection.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+usage: mathtool select [-h] -k RANK [-i INPUT] [--seed SEED]
+mathtool select: error: argument -k/--rank: invalid int value: 'abc'
+Код возврата: 2
+
+Команда: python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled.txt
+stdin: <пусто>
+stdout:
+Записано элементов: 9 в файл shuffled.txt
+Массив перемешан.
+stderr: <пусто>
+Код возврата: 0
+Файл shuffled.txt:
+50 87 11 61 80 12 20 71 35
+
+Команда: python mathtool.py shuffle -i selection.txt --seed 1 -o shuffled2.txt
+stdin: <пусто>
+stdout:
+Записано элементов: 9 в файл shuffled2.txt
+Массив перемешан.
+stderr: <пусто>
+Код возврата: 0
+Файл shuffled2.txt:
+50 87 11 61 80 12 20 71 35
+
+Команда: python mathtool.py shuffle --seed 1
+stdin: 
+1 2 3
+stdout:
+2 3 1
+Массив перемешан.
+stderr:
+Введите числа, пустая строка — конец ввода:
+Код возврата: 0
+
+Команда: python mathtool.py shuffle
+stdin: 
+
+stdout: <пусто>
+stderr:
+Введите числа, пустая строка — конец ввода:
+ОШИБКА: массив пуст
+Код возврата: 1
+
+Команда: python mathtool.py select -k 1
+stdin: 
+200
+stdout: <пусто>
+stderr:
+Введите числа, пустая строка — конец ввода:
+ОШИБКА: значение вне диапазона -100..100
+Код возврата: 1
+
+Команда: python mathtool.py shuffle -i nosuch.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: файл не открывается: nosuch.txt
+Код возврата: 1
+
+Команда: python mathtool.py shuffle -i selection.txt -o nodir/x.txt
+stdin: <пусто>
+stdout: <пусто>
+stderr:
+ОШИБКА: файл не открывается: nodir/x.txt
+Код возврата: 1
+
+Команда: python mathtool.py sort -m quick -i shuffled.txt -o sorted.txt
+stdin: <пусто>
+stdout:
+Записано элементов: 9 в файл sorted.txt
+Массив отсортирован.
+stderr:
+Время операции sort (quick): <время> с
+Код возврата: 0
+
+Команда: python mathtool.py search -v 35 -i sorted.txt
+stdin: <пусто>
+stdout:
+Значение 35 имеет элемент с индексом 4.
+stderr: <пусто>
+Код возврата: 0
