@@ -56,4 +56,14 @@ def build_parser():
     search.add_argument("-v", "--value", type=int, required=True, help="искомое число")
     search.add_argument("-i", "--input", help="файл с массивом (без него — клавиатура)")
 
+    select = add_command("select", "найти k-ю порядковую статистику")
+    select.add_argument("-k", "--rank", type=int, required=True, help="номер статистики, с 1")
+    select.add_argument("-i", "--input", help="файл с массивом (без него — клавиатура)")
+    select.add_argument("--seed", type=int, help="начальное значение генератора")
+
+    shuffle = add_command("shuffle", "перемешать массив")
+    shuffle.add_argument("-i", "--input", help="файл с массивом (без него — клавиатура)")
+    shuffle.add_argument("--seed", type=int, help="начальное значение генератора")
+    shuffle.add_argument("-o", "--output", help="файл для результата")
+
     return parser
