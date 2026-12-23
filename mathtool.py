@@ -1,8 +1,7 @@
 """mathtool — решение уравнений вида A*x^2 + B*x + C = 0."""
-import math
 import sys
 
-MAX_VALUE = 10000
+from calc import equation
 
 HELP = """mathtool — решение уравнений вида A*x^2 + B*x + C = 0
 
@@ -48,30 +47,21 @@ except (ValueError, EOFError):
     sys.exit(1)
 
 # 3. Проверка значений на соответствие ограничениям
-if abs(a) > MAX_VALUE or abs(b) > MAX_VALUE or abs(c) > MAX_VALUE:
-    print("ОШИБКА: значение вне допустимого диапазона", file=sys.stderr)
+try:
+    equation.check_coefficients({"A": a, "B": b, "C": c})
+except ValueError as error:
+    print(f"ОШИБКА: {error}", file=sys.stderr)
     sys.exit(1)
 
 # 4. Решение уравнения и вывод результата
-if a == 0:
-    if b != 0:
-        print("Уравнение линейное")
-        x = -c / b + 0.0  # + 0.0 убирает "-0.000"
-        print(f"x = {x:.3f}")
-    else:
-        print("ОШИБКА: это не уравнение, неизвестное отсутствует", file=sys.stderr)
-        sys.exit(1)
-else:
-    print("Уравнение квадратное")
-    d = b * b - 4 * a * c
+kind, d, roots = equation.solve(a, b, c)
+print(f"Уравнение {kind}")
+if d is not None:
     print(f"Дискриминант: {d}")
-    if d > 0:
-        x1 = (-b + math.sqrt(d)) / (2 * a) + 0.0
-        x2 = (-b - math.sqrt(d)) / (2 * a) + 0.0
-        print(f"x1 = {x1:.3f}")
-        print(f"x2 = {x2:.3f}")
-    elif d == 0:
-        x = -b / (2 * a) + 0.0
-        print(f"x = {x:.3f}")
-    else:
-        print("Действительных корней нет")
+if len(roots) == 2:
+    print(f"x1 = {roots[0]:.3f}")
+    print(f"x2 = {roots[1]:.3f}")
+elif len(roots) == 1:
+    print(f"x = {roots[0]:.3f}")
+else:
+    print("Действительных корней нет")
