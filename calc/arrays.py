@@ -29,3 +29,12 @@ def check_bounds(low, high):
         raise ValueError(f"границы вне диапазона {MIN_VALUE}..{MAX_VALUE}")
     if low > high:
         raise ValueError("min больше max")
+
+
+def fill(count, low=MIN_VALUE, high=MAX_VALUE, seed=None):
+    """Список из count случайных целых чисел от low до high включительно."""
+    random.seed(seed)
+    values = []
+    for _ in range(count):
+        values.append(random.randint(low, high))
+    return values

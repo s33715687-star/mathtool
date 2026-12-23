@@ -132,8 +132,12 @@ def write_array(values, path):
 
 
 def handle_fill(args):
-    """Команда fill."""
-    raise ValueError("команда пока не реализована")
+    """Команда fill: проверить параметры, создать и вывести массив."""
+    arrays.check_count(args.count)
+    arrays.check_bounds(args.min, args.max)
+    values = arrays.fill(args.count, args.min, args.max, args.seed)
+    write_array(values, args.output)
+    return 0
 
 
 def handle_sort(args):
