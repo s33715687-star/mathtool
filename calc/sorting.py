@@ -45,8 +45,24 @@ def insertion(values, descending=False):
         values[j] = current
 
 
+def counting(values, descending=False):
+    """Сортировка подсчётом для значений MIN_VALUE..MAX_VALUE."""
+    counters = [0] * (MAX_VALUE - MIN_VALUE + 1)
+    for value in values:
+        counters[value - MIN_VALUE] += 1
+    numbers = range(len(counters))
+    if descending:
+        numbers = reversed(numbers)
+    k = 0
+    for number in numbers:
+        for _ in range(counters[number]):
+            values[k] = number + MIN_VALUE
+            k += 1
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
+    "counting": counting,
 }
