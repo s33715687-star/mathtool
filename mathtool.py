@@ -1,7 +1,7 @@
 """Точка входа mathtool: выбор команды и весь ввод-вывод."""
 import sys
 
-from calc import equation
+from calc import equation, stats
 from cli import build_parser
 
 
@@ -33,8 +33,38 @@ def handle_solve(args):
     return 0
 
 
+def read_numbers(source):
+    """Прочитать вещественные числа из открытого потока."""
+    values = []
+    for line in source:
+        for word in line.lstrip("\ufeff").split():
+            try:
+                values.append(float(word))
+            except ValueError:
+                raise ValueError(f"{word} не является числом")
+    return values
+
+
+def handle_stats(args):
+    """Команда stats: прочитать числа и вывести показатели."""
+    if args.input is not None:
+        with open(args.input, encoding="utf-8-sig") as handle:
+            values = read_numbers(handle)
+    else:
+        values = read_numbers(sys.stdin)
+    stats.check_values(values)
+    for label, function, form in stats.REPORT:
+        value = function(values)
+        if value is None:
+            print(f"{label}: НЕ СУЩЕСТВУЕТ")
+        else:
+            print(f"{label}: {value:{form}}")
+    return 0
+
+
 HANDLERS = {
     "solve": handle_solve,
+    "stats": handle_stats,
 }
 
 
