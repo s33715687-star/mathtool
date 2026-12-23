@@ -1,8 +1,10 @@
 """Разбор параметров командной строки."""
 import argparse
 
+from calc.arrays import MAX_VALUE, MIN_VALUE
 from calc.integration import FUNCTIONS
 from calc.series import FORMULAS
+from calc.sorting import METHODS
 
 
 def build_parser():
@@ -36,5 +38,22 @@ def build_parser():
     integrate.add_argument("--from", dest="start", type=float, required=True, help="нижний предел")
     integrate.add_argument("--to", dest="end", type=float, required=True, help="верхний предел")
     integrate.add_argument("--steps", type=int, required=True, help="число шагов, 1..100000")
+
+    fill = add_command("fill", "создать массив случайных целых чисел")
+    fill.add_argument("-c", "--count", type=int, required=True, help="количество, 1..1000000")
+    fill.add_argument("--min", type=int, default=MIN_VALUE, help="нижняя граница значений")
+    fill.add_argument("--max", type=int, default=MAX_VALUE, help="верхняя граница значений")
+    fill.add_argument("--seed", type=int, help="начальное значение генератора")
+    fill.add_argument("-o", "--output", help="файл для массива")
+
+    sort = add_command("sort", "отсортировать массив")
+    sort.add_argument("-m", "--method", required=True, choices=list(METHODS), help="алгоритм")
+    sort.add_argument("--order", choices=["asc", "desc"], default="asc", help="направление")
+    sort.add_argument("-i", "--input", help="файл с массивом (без него — клавиатура)")
+    sort.add_argument("-o", "--output", help="файл для результата")
+
+    search = add_command("search", "двоичный поиск в массиве по возрастанию")
+    search.add_argument("-v", "--value", type=int, required=True, help="искомое число")
+    search.add_argument("-i", "--input", help="файл с массивом (без него — клавиатура)")
 
     return parser

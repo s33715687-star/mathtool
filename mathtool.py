@@ -1,7 +1,7 @@
 """Точка входа mathtool: выбор команды и весь ввод-вывод."""
 import sys
 
-from calc import equation, integration, series, stats
+from calc import arrays, equation, integration, series, sorting, stats
 from cli import build_parser
 
 
@@ -88,11 +88,29 @@ def handle_integrate(args):
     return 0
 
 
+def handle_fill(args):
+    """Команда fill."""
+    raise ValueError("команда пока не реализована")
+
+
+def handle_sort(args):
+    """Команда sort."""
+    raise ValueError("команда пока не реализована")
+
+
+def handle_search(args):
+    """Команда search."""
+    raise ValueError("команда пока не реализована")
+
+
 HANDLERS = {
     "solve": handle_solve,
     "stats": handle_stats,
     "series": handle_series,
     "integrate": handle_integrate,
+    "fill": handle_fill,
+    "sort": handle_sort,
+    "search": handle_search,
 }
 
 
