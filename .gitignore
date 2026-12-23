@@ -1,3 +1,7 @@
 __pycache__/
 .vscode/
 .idea/
+result_*.txt
+example_sorted.txt
+sorted.txt
+shuffled*.txt
