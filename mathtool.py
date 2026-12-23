@@ -88,6 +88,49 @@ def handle_integrate(args):
     return 0
 
 
+def read_array(path):
+    """Прочитать массив из файла или с клавиатуры и проверить его."""
+    if path is not None:
+        with open(path, encoding="utf-8-sig") as handle:
+            text = handle.read()
+    else:
+        print("Введите числа, пустая строка — конец ввода:", file=sys.stderr)
+        lines = []
+        while True:
+            try:
+                line = input().lstrip("\ufeff")
+            except EOFError:
+                break
+            if line.strip() == "":
+                break
+            lines.append(line)
+        text = " ".join(lines)
+
+    values = []
+    for word in text.replace(",", " ").split():
+        try:
+            values.append(int(word))
+        except ValueError:
+            raise ValueError(f"{word} не является целым числом")
+    arrays.check_values(values)
+    return values
+
+
+def format_array(values):
+    """Строка с числами через пробел."""
+    return " ".join(str(x) for x in values)
+
+
+def write_array(values, path):
+    """Вывести массив на экран или записать в файл."""
+    if path is None:
+        print(format_array(values))
+        return
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(format_array(values) + "\n")
+    print(f"Записано элементов: {len(values)} в файл {path}")
+
+
 def handle_fill(args):
     """Команда fill."""
     raise ValueError("команда пока не реализована")
