@@ -97,10 +97,44 @@ def _quick_range(values, left, right, descending):
             right = j
 
 
+def merge(values, descending=False):
+    """Сортировка слиянием."""
+    _merge_range(values, 0, len(values) - 1, descending)
+
+
+def _merge_range(values, left, right, descending):
+    """Упорядочить часть values[left..right] слиянием."""
+    if left >= right:
+        return
+    middle = (left + right) // 2
+    _merge_range(values, left, middle, descending)
+    _merge_range(values, middle + 1, right, descending)
+    _merge_parts(values, left, middle, right, descending)
+
+
+def _merge_parts(values, left, middle, right, descending):
+    """Слить упорядоченные части left..middle и middle+1..right."""
+    result = []
+    i = left
+    j = middle + 1
+    while i <= middle and j <= right:
+        # при равенстве берётся элемент левой части
+        if before(values[j], values[i], descending):
+            result.append(values[j])
+            j += 1
+        else:
+            result.append(values[i])
+            i += 1
+    result.extend(values[i:middle + 1])
+    result.extend(values[j:right + 1])
+    values[left:right + 1] = result
+
+
 METHODS = {
     "bubble": bubble,
     "selection": selection,
     "insertion": insertion,
     "counting": counting,
     "quick": quick,
+    "merge": merge,
 }
